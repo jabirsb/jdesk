@@ -2515,7 +2515,18 @@ pub fn rustdesk_interval(i: Interval) -> ThrottledInterval {
     ThrottledInterval::new(i)
 }
 
+/// JDesk branding: app name and defaults, applied before any custom.txt.
+pub fn apply_jdesk_defaults() {
+    *config::APP_NAME.write().unwrap() = "JDesk".to_owned();
+    // Scale the remote screen to fit the window by default.
+    config::DEFAULT_DISPLAY_SETTINGS
+        .write()
+        .unwrap()
+        .insert("view_style".to_owned(), "adaptive".to_owned());
+}
+
 pub fn load_custom_client() {
+    apply_jdesk_defaults();
     #[cfg(debug_assertions)]
     if let Ok(data) = std::fs::read_to_string("./custom.txt") {
         read_custom_client(data.trim());
@@ -2614,6 +2625,7 @@ pub fn get_dst_align_rgba() -> usize {
 }
 
 pub fn read_custom_client(config: &str) {
+    apply_jdesk_defaults();
     let Ok(data) = decode64(config) else {
         log::error!("Failed to decode custom client config");
         return;
