@@ -2519,10 +2519,10 @@ pub fn rustdesk_interval(i: Interval) -> ThrottledInterval {
 pub fn apply_jdesk_defaults() {
     *config::APP_NAME.write().unwrap() = "JDesk".to_owned();
     // Scale the remote screen to fit the window by default.
-    config::DEFAULT_DISPLAY_SETTINGS
-        .write()
-        .unwrap()
-        .insert("view_style".to_owned(), "adaptive".to_owned());
+    let mut display = config::DEFAULT_DISPLAY_SETTINGS.write().unwrap();
+    display.insert("view_style".to_owned(), "adaptive".to_owned());
+    // Copy files on one PC and paste on the other (like AnyDesk).
+    display.insert("enable_file_copy_paste".to_owned(), "Y".to_owned());
 }
 
 pub fn load_custom_client() {
