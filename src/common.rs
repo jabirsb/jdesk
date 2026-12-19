@@ -2518,6 +2518,17 @@ pub fn rustdesk_interval(i: Interval) -> ThrottledInterval {
 /// JDesk branding: app name and defaults, applied before any custom.txt.
 pub fn apply_jdesk_defaults() {
     *config::APP_NAME.write().unwrap() = "JDesk".to_owned();
+    // Office JDesk server (over Tailscale); forced so every PC uses it.
+    let mut settings = config::OVERWRITE_SETTINGS.write().unwrap();
+    settings.insert(
+        "custom-rendezvous-server".to_owned(),
+        "100.87.34.52".to_owned(),
+    );
+    settings.insert(
+        "key".to_owned(),
+        "cw1y3A9JnXjyXUoLwxrAQuN1t9SraL5RjbVJ5nfaeTE=".to_owned(),
+    );
+    drop(settings);
     // Scale the remote screen to fit the window by default.
     let mut display = config::DEFAULT_DISPLAY_SETTINGS.write().unwrap();
     display.insert("view_style".to_owned(), "adaptive".to_owned());
