@@ -1,3 +1,4 @@
+import 'package:flutter_hbb/desktop/widgets/jdesk_activation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hbb/mobile/pages/server_page.dart';
 import 'package:flutter_hbb/mobile/pages/settings_page.dart';
@@ -43,6 +44,8 @@ class HomePageState extends State<HomePage> {
   void initState() {
     super.initState();
     initPages();
+    WidgetsBinding.instance
+        .addPostFrameCallback((_) => jdeskStartActivationCheck(context));
   }
 
   void initPages() {
