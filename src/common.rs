@@ -2528,6 +2528,11 @@ pub fn apply_jdesk_defaults() {
         "key".to_owned(),
         "cw1y3A9JnXjyXUoLwxrAQuN1t9SraL5RjbVJ5nfaeTE=".to_owned(),
     );
+    // JDesk user accounts server (staff logins, shared device list, web admin).
+    settings.insert(
+        "api-server".to_owned(),
+        "http://100.87.34.52:21114".to_owned(),
+    );
     drop(settings);
     // Scale the remote screen to fit the window by default.
     let mut display = config::DEFAULT_DISPLAY_SETTINGS.write().unwrap();
